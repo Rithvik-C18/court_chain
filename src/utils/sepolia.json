@@ -1,0 +1,1107 @@
+{
+	"network": "sepolia",
+	"chainId": 11155111,
+	"timestamp": "2025-11-03T19:00:26.227Z",
+	"contracts": {
+		"CaseFactory": {
+			"address": "0x574A47F078fdC081512D95464A70c1eDD10aa7D2",
+			"txHash": "0xd622240303978a59b476738d02e7e4b9d2fceb084984faa0c4b7ae8d30368b67",
+			"abi": [
+				{
+					"inputs": [
+						{
+							"internalType": "address",
+							"name": "_zkpVerifierAddress",
+							"type": "address"
+						}
+					],
+					"stateMutability": "nonpayable",
+					"type": "constructor"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": false,
+							"internalType": "address",
+							"name": "caseAddress",
+							"type": "address"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "caseName",
+							"type": "string"
+						},
+						{
+							"indexed": false,
+							"internalType": "address",
+							"name": "judge",
+							"type": "address"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						}
+					],
+					"name": "CaseCreated",
+					"type": "event"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_caseName",
+							"type": "string"
+						},
+						{
+							"internalType": "address",
+							"name": "_initialJudge",
+							"type": "address"
+						}
+					],
+					"name": "createCase",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"name": "deployedCases",
+					"outputs": [
+						{
+							"internalType": "address",
+							"name": "",
+							"type": "address"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "getDeployedCases",
+					"outputs": [
+						{
+							"internalType": "address[]",
+							"name": "",
+							"type": "address[]"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "zkpVerifierAddress",
+					"outputs": [
+						{
+							"internalType": "address",
+							"name": "",
+							"type": "address"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				}
+			]
+		},
+		"Case": {
+			"address": "0xEeD21eeEDcdEE92fb48A472372469EDE3B205b7B",
+			"txHash": "0x16cdafdc276d9aa8cfcb6fe41f3cfc703a9e3bdbc1801206326880d7f45713ff",
+			"abi": [
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_caseName",
+							"type": "string"
+						},
+						{
+							"internalType": "address",
+							"name": "initialJudge",
+							"type": "address"
+						},
+						{
+							"internalType": "address",
+							"name": "_zkpVerifierAddress",
+							"type": "address"
+						}
+					],
+					"stateMutability": "nonpayable",
+					"type": "constructor"
+				},
+				{
+					"inputs": [],
+					"name": "AccessControlBadConfirmation",
+					"type": "error"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						},
+						{
+							"internalType": "bytes32",
+							"name": "neededRole",
+							"type": "bytes32"
+						}
+					],
+					"name": "AccessControlUnauthorizedAccount",
+					"type": "error"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "reason",
+							"type": "string"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "judge",
+							"type": "address"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						}
+					],
+					"name": "CaseClosed",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": false,
+							"internalType": "enum Case.CaseStatus",
+							"name": "newStatus",
+							"type": "uint8"
+						}
+					],
+					"name": "CaseStatusChanged",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "orderId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "orderText",
+							"type": "string"
+						}
+					],
+					"name": "CourtOrderIssued",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "evidenceId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "action",
+							"type": "string"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "accessor",
+							"type": "address"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						}
+					],
+					"name": "CustodyEvent",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "evidenceId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "ipfsCid",
+							"type": "string"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "submittedBy",
+							"type": "address"
+						}
+					],
+					"name": "EvidenceAdded",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "evidenceId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "bool",
+							"name": "isAdmissible",
+							"type": "bool"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "reason",
+							"type": "string"
+						}
+					],
+					"name": "EvidenceAdmissibilitySet",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "participant",
+							"type": "address"
+						}
+					],
+					"name": "ParticipantAdded",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "previousAdminRole",
+							"type": "bytes32"
+						},
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "newAdminRole",
+							"type": "bytes32"
+						}
+					],
+					"name": "RoleAdminChanged",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "sender",
+							"type": "address"
+						}
+					],
+					"name": "RoleGranted",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "sender",
+							"type": "address"
+						}
+					],
+					"name": "RoleRevoked",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "sessionId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "endAt",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "notes",
+							"type": "string"
+						}
+					],
+					"name": "TrialClosed",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": true,
+							"internalType": "uint256",
+							"name": "sessionId",
+							"type": "uint256"
+						},
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "title",
+							"type": "string"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "startAt",
+							"type": "uint256"
+						}
+					],
+					"name": "TrialOpened",
+					"type": "event"
+				},
+				{
+					"anonymous": false,
+					"inputs": [
+						{
+							"indexed": false,
+							"internalType": "string",
+							"name": "summary",
+							"type": "string"
+						},
+						{
+							"indexed": false,
+							"internalType": "bool",
+							"name": "isGuilty",
+							"type": "bool"
+						},
+						{
+							"indexed": true,
+							"internalType": "address",
+							"name": "judge",
+							"type": "address"
+						},
+						{
+							"indexed": false,
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						}
+					],
+					"name": "VerdictRecorded",
+					"type": "event"
+				},
+				{
+					"inputs": [],
+					"name": "DEFAULT_ADMIN_ROLE",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "DEFENSE_ROLE",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "INVESTIGATOR_ROLE",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "JUDGE_ROLE",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "PROSECUTION_ROLE",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_description",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "_filetype",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "_ipfsCid",
+							"type": "string"
+						}
+					],
+					"name": "addEvidence",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "address",
+							"name": "participant",
+							"type": "address"
+						}
+					],
+					"name": "addParticipant",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "caseName",
+					"outputs": [
+						{
+							"internalType": "string",
+							"name": "",
+							"type": "string"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_reason",
+							"type": "string"
+						}
+					],
+					"name": "closeCase",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "_sessionId",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "_notes",
+							"type": "string"
+						}
+					],
+					"name": "closeTrial",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "courtOrderCount",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"name": "courtOrders",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "id",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "orderText",
+							"type": "string"
+						},
+						{
+							"internalType": "address",
+							"name": "issuingJudge",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "currentStatus",
+					"outputs": [
+						{
+							"internalType": "enum Case.CaseStatus",
+							"name": "",
+							"type": "uint8"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"name": "evidenceCollection",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "id",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "description",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "filetype",
+							"type": "string"
+						},
+						{
+							"internalType": "string",
+							"name": "ipfsCid",
+							"type": "string"
+						},
+						{
+							"internalType": "address",
+							"name": "submittedBy",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						},
+						{
+							"internalType": "bool",
+							"name": "isAdmissible",
+							"type": "bool"
+						},
+						{
+							"internalType": "string",
+							"name": "admissibilityReason",
+							"type": "string"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "evidenceCount",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						}
+					],
+					"name": "getRoleAdmin",
+					"outputs": [
+						{
+							"internalType": "bytes32",
+							"name": "",
+							"type": "bytes32"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						}
+					],
+					"name": "grantRole",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						}
+					],
+					"name": "hasRole",
+					"outputs": [
+						{
+							"internalType": "bool",
+							"name": "",
+							"type": "bool"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "isClosed",
+					"outputs": [
+						{
+							"internalType": "bool",
+							"name": "",
+							"type": "bool"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "_evidenceId",
+							"type": "uint256"
+						}
+					],
+					"name": "isEvidenceAdmissible",
+					"outputs": [
+						{
+							"internalType": "bool",
+							"name": "",
+							"type": "bool"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_orderText",
+							"type": "string"
+						}
+					],
+					"name": "issueOrder",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "_evidenceId",
+							"type": "uint256"
+						}
+					],
+					"name": "logEvidenceView",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_title",
+							"type": "string"
+						}
+					],
+					"name": "openTrial",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "string",
+							"name": "_summary",
+							"type": "string"
+						},
+						{
+							"internalType": "bool",
+							"name": "_isGuilty",
+							"type": "bool"
+						}
+					],
+					"name": "recordVerdict",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "address",
+							"name": "callerConfirmation",
+							"type": "address"
+						}
+					],
+					"name": "renounceRole",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes32",
+							"name": "role",
+							"type": "bytes32"
+						},
+						{
+							"internalType": "address",
+							"name": "account",
+							"type": "address"
+						}
+					],
+					"name": "revokeRole",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "enum Case.CaseStatus",
+							"name": "_newStatus",
+							"type": "uint8"
+						}
+					],
+					"name": "setCaseStatus",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "_evidenceId",
+							"type": "uint256"
+						},
+						{
+							"internalType": "bool",
+							"name": "_isAdmissible",
+							"type": "bool"
+						}
+					],
+					"name": "setEvidenceAdmissibility",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "_evidenceId",
+							"type": "uint256"
+						},
+						{
+							"internalType": "bool",
+							"name": "_isAdmissible",
+							"type": "bool"
+						},
+						{
+							"internalType": "string",
+							"name": "_reason",
+							"type": "string"
+						}
+					],
+					"name": "setEvidenceAdmissibilityWithReason",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "startDiscovery",
+					"outputs": [],
+					"stateMutability": "nonpayable",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "bytes4",
+							"name": "interfaceId",
+							"type": "bytes4"
+						}
+					],
+					"name": "supportsInterface",
+					"outputs": [
+						{
+							"internalType": "bool",
+							"name": "",
+							"type": "bool"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "trialSessionCount",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [
+						{
+							"internalType": "uint256",
+							"name": "",
+							"type": "uint256"
+						}
+					],
+					"name": "trialSessions",
+					"outputs": [
+						{
+							"internalType": "uint256",
+							"name": "id",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "title",
+							"type": "string"
+						},
+						{
+							"internalType": "uint256",
+							"name": "startAt",
+							"type": "uint256"
+						},
+						{
+							"internalType": "uint256",
+							"name": "endAt",
+							"type": "uint256"
+						},
+						{
+							"internalType": "string",
+							"name": "notes",
+							"type": "string"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				},
+				{
+					"inputs": [],
+					"name": "verdict",
+					"outputs": [
+						{
+							"internalType": "string",
+							"name": "summary",
+							"type": "string"
+						},
+						{
+							"internalType": "bool",
+							"name": "isGuilty",
+							"type": "bool"
+						},
+						{
+							"internalType": "address",
+							"name": "judge",
+							"type": "address"
+						},
+						{
+							"internalType": "uint256",
+							"name": "timestamp",
+							"type": "uint256"
+						},
+						{
+							"internalType": "bool",
+							"name": "recorded",
+							"type": "bool"
+						}
+					],
+					"stateMutability": "view",
+					"type": "function"
+				}
+			]
+		}
+	}
+}
